@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteHub | ระบบจัดการการก่อสร้าง</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="css/pages/dashboard.css">
+  <link rel="stylesheet" href="css/pages/projects.css">
+  <link rel="stylesheet" href="css/pages/reports.css">
+  <link rel="stylesheet" href="css/pages/settings.css">
+  <link rel="stylesheet" href="css/pages/schedule.css">
+  <link rel="stylesheet" href="css/pages/team.css">
+  <link rel="stylesheet" href="css/pages/auth.css">
+  <link rel="stylesheet" href="css/pages/project-selector.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- Header -->
+    <header class="header" id="header"></header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="page-content">
+      <div class="page-loading">
+        <div class="spinner spinner-lg"></div>
+        <span class="page-loading-text">กำลังโหลด SiteHub...</span>
+      </div>
+    </main>
+
+    <!-- Notification Backdrop & Panel -->
+    <div class="notification-backdrop" id="notification-backdrop" onclick="App.closeNotificationPanel()"></div>
+    <div class="notification-panel" id="notification-panel"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  
+  <!-- Page Scripts -->
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/projects.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/pages/schedule.js"></script>
+  <script src="js/pages/team.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script src="js/pages/project-selector.js"></script>
+
+  <!-- Initialize Application -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Register routes
+      if (typeof Auth !== 'undefined') {
+        Router.register('login', Auth.render);
+        Router.register('register', Auth.render);
+      }
+      if (typeof ProjectSelector !== 'undefined') Router.register('selector', ProjectSelector.render);
+      if (typeof Dashboard !== 'undefined') Router.register('dashboard', Dashboard.render);
+      if (typeof Projects !== 'undefined') Router.register('projects', Projects.render);
+      if (typeof Reports !== 'undefined') Router.register('reports', Reports.render);
+      if (typeof Settings !== 'undefined') Router.register('settings', Settings.render);
+      if (typeof Schedule !== 'undefined') Router.register('schedule', Schedule.render);
+      if (typeof Team !== 'undefined') Router.register('team', Team.render);
+      
+      // Check login state — redirect to login if not authenticated
+      const isLoggedIn = localStorage.getItem('sitehub-logged-in') === 'true';
+      const hash = window.location.hash.slice(1) || 'selector';
+      if (!isLoggedIn && hash !== 'login' && hash !== 'register') {
+        Router.navigate('login');
+      } else if (isLoggedIn && (hash === 'login' || hash === 'register')) {
+        Router.navigate('selector');
+      } else {
+        window.location.hash = hash;
+        Router.handleRoute();
+      }
+    });
+  </script>
+</body>
+</html>

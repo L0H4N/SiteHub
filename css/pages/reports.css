@@ -1,0 +1,114 @@
+/* ============================================
+   SiteHub — Reports Page Styles
+   ============================================ */
+
+.reports-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.reports-sidebar {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-8));
+}
+
+.reports-nav-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+  padding: 0 var(--space-3);
+}
+
+.reports-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.reports-nav-item:hover {
+  background: var(--color-gray-50);
+  color: var(--color-gray-900);
+}
+
+.reports-nav-item.active {
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+.reports-nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.reports-content-section {
+  display: none;
+  animation: fadeIn var(--transition-base) ease;
+}
+
+.reports-content-section.active {
+  display: block;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.report-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+}
+
+.report-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
+  margin-top: var(--space-1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .reports-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .reports-sidebar {
+    position: relative;
+    top: 0;
+  }
+  
+  .reports-nav {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+  }
+  
+  .reports-nav-item {
+    white-space: nowrap;
+  }
+  
+  .reports-nav-title {
+    display: none;
+  }
+}

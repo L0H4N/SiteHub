@@ -1,0 +1,191 @@
+/* ============================================
+   SiteHub — Schedule Calendar Styles
+   ============================================ */
+
+.calendar-container {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  min-height: 700px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-gray-200);
+  background: var(--color-gray-50);
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.calendar-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-600);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.calendar-nav-btn:hover {
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+
+.calendar-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.calendar-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  min-width: 200px;
+  text-align: center;
+}
+
+.calendar-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.calendar-day-name {
+  padding: var(--space-3);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-right: 1px solid var(--color-gray-100);
+}
+
+.calendar-day-name:last-child {
+  border-right: none;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: minmax(120px, 1fr);
+  flex: 1;
+  background: var(--color-gray-100);
+  gap: 1px; /* Creates the inner borders */
+}
+
+.calendar-cell {
+  background: var(--color-white);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition-fast);
+}
+
+.calendar-cell:hover {
+  background: var(--color-gray-50);
+}
+
+.calendar-cell.other-month {
+  background: var(--color-gray-50);
+}
+
+.calendar-cell.other-month .calendar-date {
+  color: var(--color-gray-400);
+}
+
+.calendar-cell.today {
+  background: var(--color-primary-50);
+}
+
+.calendar-cell.today .calendar-date {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-date {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-700);
+  margin-bottom: var(--space-2);
+  align-self: flex-end;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.calendar-task-chip {
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: filter var(--transition-fast);
+  color: white;
+}
+
+.calendar-task-chip:hover {
+  filter: brightness(0.9);
+}
+
+.task-chip-critical { background: var(--color-danger); }
+.task-chip-high { background: var(--color-warning); color: var(--color-gray-900); }
+.task-chip-medium { background: var(--color-info); }
+.task-chip-low { background: var(--color-gray-500); }
+
+/* Custom scrollbar for task cells */
+.calendar-tasks::-webkit-scrollbar {
+  width: 4px;
+}
+.calendar-tasks::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .calendar-container {
+    overflow-x: auto;
+  }
+  
+  .calendar-days-header,
+  .calendar-grid {
+    min-width: 800px;
+  }
+}
